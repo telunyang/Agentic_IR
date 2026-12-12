@@ -1,14 +1,24 @@
-<!-- ![Agentic Information Retrieval](images/cover_agentic_ir.png)
-
-[![DOI](https://zenodo.org/badge/1067618260.svg)](https://doi.org/10.5281/zenodo.17240909) -->
+<p align="center">
+  <img src="images/cover_agentic_ir.png" alt="Agentic Information Retrieval" />
+</p>
 
 <p align="center">
-<img src="images/cover_agentic_ir.png" alt="Agentic Information Retrieval" />
-<a href="https://doi.org/10.5281/zenodo.17240909"><img src="images/zenodo.svg" alt="DOI"></a>
+  <a href="https://doi.org/10.1145/3874830"><img src="https://img.shields.io/badge/ACM%20TOIS%202026-Accepted-success" alt="Accepted at ACM TOIS 2026" /></a>
+  <a href="https://dl.acm.org/doi/10.1145/3874830"><img src="https://img.shields.io/badge/Paper-ACM%20Digital%20Library-0054A6" alt="Paper on ACM Digital Library" /></a>
+  <a href="https://doi.org/10.5281/zenodo.17240909"><img src="images/zenodo.svg" alt="Zenodo DOI" /></a>
 </p>
 
 # Agentic Information Retrieval (IR)
-- We integrate AI Agents, Reranking, and Knowledge Graphs to build an interactive Information Retrieval pipeline/system. The main goal is to address the issues of opacity, lack of auditability, and even errors in the use of web search functions by AI regarding cited sources.
+
+**This is the research repository for our paper accepted for publication in ACM Transactions on Information Systems (ACM TOIS).**
+
+> **December 2026 — Paper accepted!**  
+> [Agentic Information Retrieval with Reranking and Knowledge Graphs for MCQA](https://dl.acm.org/doi/10.1145/3874830)  
+> Te-Lun Yang and Jyh-Shing Roger Jang  
+> ACM Transactions on Information Systems (ACM TOIS), 2026.  
+> DOI: [10.1145/3874830](https://doi.org/10.1145/3874830)
+
+We present a training-free agentic information retrieval pipeline that integrates AI agents, query-focused summary reranking, and source-linked knowledge graphs for multiple-choice question answering (MCQA). The system aims to improve answer accuracy, evidence traceability, and interpretability in LLM-based question answering.
 
 ---
 
@@ -367,16 +377,22 @@ Note: You can set `num_results`(the number of search results) in `run.py` to con
 
 ## Citation
 
-If you use Agentic_IR in your research, please cite:
+If you use this work in your research, please cite our paper:
 
 ```bibtex
-@misc{yang_agentic_ir_2025,
-  author       = {Te-Lun Yang},
-  title        = {Agentic\_IR: An interactive information retrieval pipeline with AI agents, reranking, and knowledge graphs},
-  year         = {2025},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.17240909},
-  url          = {https://doi.org/10.5281/zenodo.17240909},
-  note         = {Version 1.1.0}
+@article{10.1145/3874830,
+        author = {Yang, Te-Lun and Jang, Jyh-Shing Roger},
+        title = {Agentic Information Retrieval with Reranking and Knowledge Graphs for MCQA},
+        year = {2026},
+        publisher = {Association for Computing Machinery},
+        address = {New York, NY, USA},
+        issn = {1046-8188},
+        url = {https://doi.org/10.1145/3874830},
+        doi = {10.1145/3874830},
+        abstract = {Large language models (LLMs) increasingly use information retrieval (IR) for multiple-choice question answering (MCQA). However, conventional retrieval methods may return evidence that does not closely match the query, making relevant information difficult to identify and use. We present a training-free IR system design and empirical analysis for retrieving pages, selecting summaries, and extracting facts, under fixed URL and summary limits per retrieval step. It combines query-focused summary reranking with construction of source-linked knowledge graph (KG) triplets from selected summaries. A Planner determines whether to decompose a question into sub-queries, while a toolchain searches the web, summarizes retrieved pages, and ranks the summaries by query relevance. For decomposed questions, intermediate answers guide the next retrieval step. Both evidence forms share relevance-selected sources and are supplied together to the answering model. The summaries retain context, while triplets organize facts. Across nine evaluated LLMs, mean accuracy on the Challenge subset of the AI2 Reasoning Challenge (AI2ARC-Challenge) increases from 91.25\% without retrieval to 94.14\% with reranked summaries and 95.50\% with Rerank+KG. On Massive Multitask Language Understanding (MMLU), the corresponding accuracies are 77.41\%, 84.67\%, and 87.59\%. These gains support combining reranked summaries with source-linked triplets for MCQA, complemented by source-removal sensitivity analyses on additional subsets.},
+        note = {Just Accepted},
+        journal = {ACM Trans. Inf. Syst.},
+        month = dec,
+        keywords = {AI Agents, Information Retrieval, Knowledge Graphs, Large Language Models, Question Answering}
 }
 ```
